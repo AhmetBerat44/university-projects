@@ -1,0 +1,32 @@
+public class Position {
+    //final position informations
+    private final int row;
+    private final int col;
+
+    public Position(int row, int col) {
+        this.row = row;
+        this.col = col;
+    }
+    //they give exact num of row or column
+    public int getRow() {
+        return row;
+    }
+    public int getCol() {
+        return col;
+    }
+
+    // This method checks if the position is equal to another object. It returns true if the objects share the same row and column , and false otherwise.
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Position other = (Position) o;
+        return row == other.row && col == other.col;
+    }
+}
+
