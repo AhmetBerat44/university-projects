@@ -1,0 +1,284 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  tabsize=4
+}
+
+\title{Super Mario Bros. \\ CMPE 160 Project Report}
+\author{Ahmet Berat Ozdemir \\ 2024400015}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\noindent
+\textbf{YouTube Gameplay Video:} \url{https://youtube.com/watch?v=gHxj_bBb9AQ}
+
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+In this assignment I made a Super Mario Bros. game with Java. The game has 4 different levels and the player controls Mario to reach the exit pipe in each level. As levels go on it get more harder and new mechanics are added.
+
+For the graphics I used the StdDraw library. StdDraw is a library from Princeton and it makes drawing shapes and images very easy. I used StdDraw.picture() to draw sprites (png files) and StdDraw.isKeyPressed() to get keyboard inputs from player. I also used enableDoubleBuffering() to prevent screen flickering during the game loop. Without double buffering the screen was looking very bad so this was important.
+
+My project has 6 classes which are Main, Game, Mario, Map, Level and Enemy. Each class is responsible for different things and they work together to run the game.
+
+\subsection{General Control Panel}
+Thanks to StdDraw.isKeyPressed() method,keyword can be followed and activated specified and assigned movement mechanics to Mario.According to those movement mechanics,some special animations occur mentioned after .
+Table below shows that dynamics clearly.
+\begin{table}[H]
+\caption{Game Controls and Associated Actions}
+\label{tab:controls}
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Key Binding} & \textbf{Action Executed} \\ \hline
+W & Jump / Add vertical velocity \\ \hline
+A / D & Move Left / Move Right \\ \hline
+S & Crouch / Interact with Portal \\ \hline
+C & Toggle Dynamic Camera Mode \\ \hline
+R & Restart Current Level (Retains Coins) \\ \hline
+\end{tabular}
+\end{table}
+\subsection{Classes and their interactions}
+
+I have 6 classes in total. Figures below show classes and methods that used in this assignment.
+\subsubsection{Main}
+Main class is where the program starts. It reads the obstacle, pipe, portal and coin data from txt files using loadFile() method. After reading the files it creates the Map object and then creates 4 Level objects with their enemies. Finally it creates the Game object and calls game.run().
+
+\subsubsection{Game}
+
+Game class has the main game loop. Every frame it does these things in given order: applies gravity, gets player input, do collisions, moves enemies and draws everything. It also shows the start screen at the beginning and the end screen when game is finished.There is also a "followCamera" variable that controls the camera mode.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Ekran görüntüsü 2026-03-31 233634.png}
+  \caption{Game class UML.}
+\end{figure}
+
+\subsubsection{Mario}
+
+Mario class is keeping track of the player. It has x,y position and speedX, speedY for velocity. The "handleInput()" method reads keyboard and updates the speed. There is also animation logic inside, mario switches between two walk frames depending on his speed at that moment.
+When mario dies the "die()" method is called which starts a bounce animation. After the animation mario falls off screen and "respawn()"is called to put him back to spawn point.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Ekran görüntüsü 2026-03-31 233646.png}
+  \caption{Mario class UML.}
+\end{figure}
+
+\subsubsection{Map}
+
+Map class holds all the platforms, pipes, portals and coins. It also has all the collision detection methods. The important methods are isOnGround,resolveHorizontalCollision, snapToSurface, handleTeleport and isAtExit.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Ekran görüntüsü 2026-03-31 233850.png}
+  \caption{Map class UML.}
+\end{figure}
+
+\subsubsection{Level}
+Level is a simple class that just stores some data. It has the level id, enemies list, a clue string shown in the HUD, and coin positions. It doesn't have any methods except getters.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Ekran görüntüsü 2026-03-31 233640.png}
+  \caption{Level class UML.}
+\end{figure}
+
+\subsubsection{Enemy}
+
+Enemy class handles the mushroom enemies and also the shooting enemies in level 4. Normal enemies just walk between two points. Shooting enemies also have a projectile array and fire at mario every 90 frames.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Ekran görüntüsü 2026-03-31 233859.png}
+  \caption{Enemy class UML.}
+\end{figure}
+\subsection{LEVELS}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Ekran görüntüsü 2026-03-31 215656.png} 
+    \caption{First Level.}
+    \label{fig:first_level}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Ekran görüntüsü 2026-03-31 220436.png} 
+    \caption{Second Level.}
+    \label{fig:second_level}
+  \end{minipage}
+  
+  \vspace{0.5cm}
+  
+  \begin{minipage}{0.6\textwidth} 
+    \centering
+    \includegraphics[width=\linewidth]{Ekran görüntüsü 2026-03-31 215735.png} 
+    \caption{Third Level.}
+    \label{fig:third_level}
+  \end{minipage}
+\end{figure}
+
+\subsection{Collision Detection}
+\label{sec:collision}
+
+I implemented 4 types of collision detection.
+
+Ground collision: "isOnGround()" checks if mario's feet reached the top of a rectangle. If mario is going upward (speedY $>$ 0) it returns false immediately.
+
+Ceiling collision: "isOnCeiling()" checks if mario's head hit the bottom of a block. If yes, speedY is set to -1.
+
+Wall collision: "resolveHorizontalCollision()" calculates the overlap of mario with each rectangle and pushes him to the correct side. For pipes there is a special check, if mario is on top of a pipe the horizontal push is skipped.
+
+Enemy collision: Checked using a simple bounding box calculation:
+
+\begin{lstlisting}[caption={Bounding box check for enemy collision (Mario.java)}]
+return Math.abs(x - ex) < (halfS + halfE - 4) 
+    && Math.abs(y - ey) < (halfS + halfE - 4);
+\end{lstlisting}
+
+There is a -4 offset to make the collision a little bit tolerant so mario doesn't die unfairly.
+
+\subsection{Physics}
+
+Gravity is added to speedY every frame:
+
+\begin{equation}
+    v_y^{t+1} = v_y^{t} - 0.5
+    \label{eq:grav}
+\end{equation}
+
+When no movement key is pressed, horizontal speed slows down each frame:
+
+\begin{equation}
+    v_x^{t+1} = 0.75 \times v_x^{t}
+    \label{eq:friction}
+\end{equation}
+
+Maximum speed is $\pm$5.5 fpx/frame. When W key is first pressed mario's speedY becomes 11.0 and then gravity from Equation \ref{eq:grav} slowly brings him back to ground.
+
+\subsection{Level Mechanics and Progression}
+
+Table \ref{tab:levels} shows the summary of 4 levels.
+
+\begin{table}[H]
+\centering
+\caption{Levels in the game.}
+\label{tab:levels}
+\begin{tabular}{c p{3cm} p{3cm} p{4cm}}
+\toprule
+Level & Goal & Enemies & Special condition \\
+\midrule
+1 & Reach exit & None & --- \\
+2 & Reach exit & 2 mushrooms & Don't touch enemies \\
+3 & Collect coins + reach exit & 2 mushrooms & All coins required \\
+4 & Reach exit & 2 shooting bosses & Dodge bullets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+When mario enters the exit pipe, the game checks if conditions are done. For level 3, all coins must be collected first ("allCoinsCollected()" returns true), otherwise nothing happens. When level is completed a banner is shown and then next level begins. After all 4 levels, end screen is showed with total time and death count.
+
+Player can press R anytime to restart from level 1.
+
+\subsection{Teleportation}
+
+There are 2 portal openings on the map (portals[1] and portals[3]). Mario can teleport between them.
+
+If mario touches the upper portal he is immediately moved to the lower portal position and his speedY is set to 12 ( he jumps up in this animation). If mario presses S near the lower portal he is moved to the upper portal.
+
+There is a (insidePortal) boolean on mario to prevent teleporting multiple times. It resets when mario leaves the portal area.
+
+\subsection{Camera Mode}
+\label{sec:camera}
+
+There are two camera modes toggled with C key.
+
+In the default mode camera doesnt move, the StdDraw scale is fixed at 0-800.
+
+In follow mode, the camera follows mario. I implemented this by calling "setXscale" and "setYscale" every frame based on mario's position. The camera center is clamped to [200, 600] range so it wont go outside the map. After drawing the game world, I reset the scale to 0-800 to draw the HUD correctly.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{Ekran görüntüsü 2026-03-31 221749.png} 
+  \caption{Camera Mode is online.}
+  \label{fig:camera_mode}
+\end{figure}
+
+\section{Custom Level}
+
+\subsection{Overview}
+
+Level 4 is my custom level. I kept the same map but added a new enemy type called the Shooting Boss. The objective is same as level 1 and 2 (reach the exit) but now there are projectiles flying around which makes it much harder.
+
+\subsection{New Enemy: Shooting Boss}
+
+Shooting boss is created with the second Enemy constructor where isShooting = true:
+
+\begin{lstlisting}[caption={Level 4 enemies (Main.java)}]
+enemies4.add(new Enemy(300, 580, 50, 0, 265, 415, true));
+enemies4.add(new Enemy(390, 300, 50, 0, 280, 470, true));
+\end{lstlisting}
+
+The differences from normal mushroom enemy:
+
+Shooting: Every 90 frames, the enemy calls fireAt(marioX, marioY). This finds an empty slot in the projectile arrays and sets it active. The direction of bullet is determined by mario's position -- if mario is on the right, bullet goes right and vice versa:
+
+\begin{lstlisting}[caption={Bullet direction (Enemy.java)}]
+projVX[i] = (marioX >= x) ? 5.0 : -5.0;
+\end{lstlisting}
+
+Projectiles move at 5 px/frame and disappear when they leave the 800px canvas.
+
+Drawing: There is no png file for this enemy so I drew it with StdDraw shapes. It has a hat, face, eyes and mouth made from circles and rectangles. The bullets are drawn as 3 concentric circles to look like fire.
+
+Hit detection: Each frame checkProjectileHit() checks all active bullets. If any bullet's position is close enough to mario, it returns true and mario dies.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{Ekran görüntüsü 2026-03-31 220457.png} 
+  \caption{Screenshot from custom level.}
+  \label{fig:boss_level}
+\end{figure}
+
+\section{Endgame Screen}
+
+When all the levels are completed, Endgame screen is shown which contains consumed time, death number, victory message as well as 2 options (Exit or Restart). Player could move between those options via keyboard keys and choose through "space" key. If Exit get selected, system shut down itself by exit(0) method while it start itself by choosing Restart thanks to main "While" loop beginning of the "Game" code part of the game.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{Ekran görüntüsü 2026-03-31 224140.png} 
+  \caption{EndGame screen.}
+  \label{fig:endgame}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{Ekran görüntüsü 2026-04-01 005628.png} 
+  \caption{Death animation after collision.}
+  
+\end{figure}
+
+\end{document}
