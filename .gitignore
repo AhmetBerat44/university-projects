@@ -1,0 +1,33 @@
+# Compiled output
+*.class
+out/
+bin/
+build/
+target/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Archives and recordings
+*.zip
+*.mp4
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
