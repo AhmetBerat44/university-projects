@@ -1,5 +1,7 @@
 # 2042: Interceptor — CMPE 160 HW1
 
+**▶ [Watch the gameplay demo](https://youtu.be/ZUcX1U3ECKY)**
+
 A top-down arcade shooter written in a single file with Princeton's `StdDraw` library.
 
 ## What it does

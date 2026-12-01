@@ -1,5 +1,7 @@
 # Pac-Man — CMPE 160 HW3
 
+**▶ [Watch the gameplay demo](https://youtu.be/Aym0jXTzrvI)**
+
 A Pac-Man remake whose three ghosts each chase the player with a different strategy,
 all driven by one shared breadth-first search over the maze.
 

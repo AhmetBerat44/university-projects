@@ -8,13 +8,13 @@ All projects are written in **Java**, without external frameworks — the data s
 
 ## Contents
 
-| Project | Course | What it is | Key topics |
-| --- | --- | --- | --- |
-| [2042: Interceptor](cmpe160-intro-to-cs/hw1-interceptor) | CMPE 160 | Top-down arcade shooter with a configurable main menu | Game loop, keyboard input, collision detection, `StdDraw` |
-| [Super Mario Bros.](cmpe160-intro-to-cs/hw2-super-mario-bros) | CMPE 160 | Side-scrolling platformer with 4 levels, coins, pipes, portals and enemies | OOP design, file-driven level data, sprite animation, physics |
-| [Pac-Man](cmpe160-intro-to-cs/hw3-pacman) | CMPE 160 | Pac-Man remake with three ghosts that chase on their own strategies | BFS pathfinding, inheritance/polymorphism, generic queue |
-| [Real Estate System](cmpe250-data-structures/hw1-real-estate-system) | CMPE 250 | Command-driven listing system over custom data structures | AVL tree with subtree aggregates, custom hash map, ranked search |
-| [Course Registration System](cmpe250-data-structures/hw2-course-registration) | CMPE 250 | Registration engine plus a campus map answering walking-time queries | Dijkstra, bidirectional Dijkstra, treap, index-aware heaps |
+| Project | Course | What it is | Key topics | Demo |
+| --- | --- | --- | --- | --- |
+| [2042: Interceptor](cmpe160-intro-to-cs/hw1-interceptor) | CMPE 160 | Top-down arcade shooter with a configurable main menu | Game loop, keyboard input, collision detection, `StdDraw` | [▶ watch](https://youtu.be/ZUcX1U3ECKY) |
+| [Super Mario Bros.](cmpe160-intro-to-cs/hw2-super-mario-bros) | CMPE 160 | Side-scrolling platformer with 4 levels, coins, pipes, portals and enemies | OOP design, file-driven level data, sprite animation, physics | [▶ watch](https://youtu.be/gHxj_bBb9AQ) |
+| [Pac-Man](cmpe160-intro-to-cs/hw3-pacman) | CMPE 160 | Pac-Man remake with three ghosts that chase on their own strategies | BFS pathfinding, inheritance/polymorphism, generic queue | [▶ watch](https://youtu.be/Aym0jXTzrvI) |
+| [Real Estate System](cmpe250-data-structures/hw1-real-estate-system) | CMPE 250 | Command-driven listing system over custom data structures | AVL tree with subtree aggregates, custom hash map, ranked search | — |
+| [Course Registration System](cmpe250-data-structures/hw2-course-registration) | CMPE 250 | Registration engine plus a campus map answering walking-time queries | Dijkstra, bidirectional Dijkstra, treap, index-aware heaps | — |
 
 ## Highlights
 

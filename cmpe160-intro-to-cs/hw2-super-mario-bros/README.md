@@ -1,5 +1,7 @@
 # Super Mario Bros. — CMPE 160 HW2
 
+**▶ [Watch the gameplay demo](https://youtu.be/gHxj_bBb9AQ)**
+
 A side-scrolling platformer remake with four levels, built on `StdDraw` with hand-drawn sprite animation.
 
 ## Structure
